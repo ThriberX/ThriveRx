@@ -1,11 +1,13 @@
-import org.jetbrains.kotlin.gradle.plugin.mpp.pm20.util.archivesName
+
 
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.gms.google-services")
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
     // Add the Crashlytics Gradle plugin
     id("com.google.firebase.crashlytics")
+    id("kotlin-kapt")
 }
 android {
     buildFeatures {
@@ -29,7 +31,6 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        archivesName="ThriveRx-v${versionName}(${versionCode})"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -65,11 +66,16 @@ android {
 
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.6.2")
+    val room = "2.8.5"
+    implementation("androidx.room:room-runtime:$room")
+    implementation("androidx.room:room-ktx:$room")
+    kapt("androidx.room:room-compiler:2.8.5")
     implementation("com.google.ar.sceneform:filament-android:1.17.1")
     implementation("androidx.activity:activity:1.8.0")
     implementation("androidx.annotation:annotation:1.6.0")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.compose.ui:ui")
